@@ -1,15 +1,15 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\kieug\\source\\repos\\caroproject\\caroproject\\main.cpp",
+        "Source": "c:\\users\\huy\\source\\repos\\carogame\\carogame\\main.cpp",
         "ProvidedModule": "",
         "Includes": [
-            "c:\\users\\kieug\\source\\repos\\caroproject\\caroproject\\view.h",
-            "c:\\users\\kieug\\source\\repos\\caroproject\\caroproject\\model.h",
-            "c:\\users\\kieug\\source\\repos\\caroproject\\caroproject\\control.h",
-            "c:\\users\\kieug\\source\\repos\\caroproject\\caroproject\\audio.h",
-            "c:\\users\\kieug\\source\\repos\\caroproject\\caroproject\\loadgame.h",
-            "c:\\users\\kieug\\source\\repos\\caroproject\\caroproject\\settings.h",
+            "c:\\users\\huy\\source\\repos\\carogame\\carogame\\view.h",
+            "c:\\users\\huy\\source\\repos\\carogame\\carogame\\model.h",
+            "c:\\users\\huy\\source\\repos\\carogame\\carogame\\control.h",
+            "c:\\users\\huy\\source\\repos\\carogame\\carogame\\audio.h",
+            "c:\\users\\huy\\source\\repos\\carogame\\carogame\\loadgame.h",
+            "c:\\users\\huy\\source\\repos\\carogame\\carogame\\settings.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\windows.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\shared\\winapifamily.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\shared\\winpackagefamily.h",

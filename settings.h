@@ -1,6 +1,8 @@
 #pragma once
 
 void settingsMenu(int);
-int settingsControl(int, void(*print)(int));
-//void musicSetting(int);
-//void sfxSetting(int);
+int settingsControl();
+void audioMenu(int, int, int, int, char*, char*);
+void audioControl(int);
+void audioVolumeControl(int);
+void audioMutedControl(int);

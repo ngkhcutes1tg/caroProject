@@ -40,7 +40,11 @@ int main() {
         }
         case 3: {
             system("cls");
-            settingsControl(2, settingsMenu);
+            int choice;
+            do {
+                choice = settingsControl();
+                audioControl(choice);
+            } while (choice != 3);
             //system("pause");
 		    break;
         }
