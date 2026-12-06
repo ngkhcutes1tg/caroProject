@@ -29,7 +29,7 @@ void setColor(int textColor, int bgColor) {
     SetConsoleTextAttribute(hConsole, (WORD)(bgColor << 4 | textColor));
 }
 
-void drawBoard() {
+void drawBoard(int turn, int count, int winX, int winY) {
     system("cls");
 	for(int i = 0; i <= BOARDSIZE; ++i) {
 		for(int j = 0; j <= BOARDSIZE; ++j) {
@@ -57,6 +57,30 @@ void drawBoard() {
 			}
 		}
 	}
+
+    goToXY(50, 0);
+    printf("Tong so nuoc: %d", count);
+	goToXY(52, 2);
+	printf("Luot choi: ");
+	if (turn == 1) {
+		setColor(4, 0);
+		printf("X");
+		goToXY(2, 14);
+		printf("Nguoi choi X");
+        goToXY(2, 16);
+        printf("So lan thang: %d", winX);
+		setColor();
+	}
+	else {
+		setColor(1, 0);
+		printf("O");
+		goToXY(120 - 2 - 19, 14);
+		printf("Nguoi choi O");
+        goToXY(2, 16);
+        printf("So lan thang: %d", winY);
+        setColor();
+	}
+
 	goToXY(chessBoard[0][0].X, chessBoard[0][0].Y);
 }
 
@@ -113,11 +137,9 @@ void printChessChar(int turn) {
 
 void winPlayer(int check) {
 	setColor();
-	for(int i = TOP + 2 * 4; i <= TOP + 2 * 4 + 1; ++i) {
-		goToXY(TOP + 3 * 4 + 1, i);
-		for(int j = 1; j <= 25; ++j) {
-			printf(" ");
-		}
+	goToXY(LEFT + 2 * 4 + 1, TOP + 3 * 4 + 1);
+	for(int i = 1; i < 25; ++i) {
+		printf(" ");
 	}
 	goToXY(chessBoard[4][3].X + 2, chessBoard[4][3].Y);
 	switch(check) {
@@ -139,9 +161,9 @@ void winPlayer(int check) {
 
 void endMenu(int choice) {
 	setColor();
-	for(int i = TOP + 2 * 5; i <= TOP + 2 * 7; ++i) {
-    	goToXY(LEFT + 3 * 4, i);
-		for(int i = 1; i <= 25; ++i) {
+	for(int i = TOP + 2 * 5; i < TOP + 2 * 7; ++i) {
+    	goToXY(LEFT + 3 * 4 + 1, i);
+		for(int j = 1; j < 24; ++j) {
 			printf(" ");
 		}
 	}
@@ -162,32 +184,34 @@ void endMenu(int choice) {
 	setColor();
 }
 
-void menu(int choice) {
+void menu(int width, int height, int choice) {
+	width = width / 2 - 6;
+	height = height / 2;
 	setColor();
-	goToXY(30, 11);	
+	goToXY(width, height - 3);
 	printf("Choi moi");
-	goToXY(30, 13);
+	goToXY(width, height - 1);
 	printf("Choi tiep");
-	goToXY(30, 15);
+	goToXY(width, height + 1);
 	printf("Cai dat");
-	goToXY(30, 17);
+	goToXY(width, height + 3);
 	printf("Thoat");
 	setColor(0, 7);
 	switch(choice) {
 		case 1: 
-			goToXY(30, 11);	
+			goToXY(width, height - 3);
 			printf("Choi moi");
 			break;
 		case 2:
-			goToXY(30, 13);
+			goToXY(width, height - 1);
 			printf("Choi tiep");			
 			break;
 		case 3:
-			goToXY(30, 15);
+			goToXY(width, height + 1);
 			printf("Cai dat");
 			break;
 		default:
-			goToXY(30, 17);
+			goToXY(width, height + 3);
 			printf("Thoat");
 	}
 	setColor();
@@ -195,9 +219,9 @@ void menu(int choice) {
 
 void pauseMenu(int choice) {
 	setColor();
-	for(int i = TOP + 2 * 4; i <= TOP + 2 * 7; ++i) {
+	for (int i = TOP + 2 * 4; i <= TOP + 2 * 7; ++i) {
 		goToXY(LEFT + 3 * 4, i);
-		for(int i = 1; i <= 25; ++i) {
+		for (int i = 1; i <= 25; ++i) {
 			printf(" ");
 		}
 	}
@@ -207,28 +231,20 @@ void pauseMenu(int choice) {
 	printf("Luu");
 	goToXY(chessBoard[6][5].X - 1, chessBoard[6][5].Y);
 	printf("Thoat");
-	if(choice == 1) {
+	if (choice == 1) {
 		setColor(0, 7);
 		goToXY(chessBoard[4][4].X + 1, chessBoard[4][4].Y);
 		printf("Choi tiep");
 	}
-	else if(choice == 2) {
+	else if (choice == 2) {
 		setColor(0, 7);
 		goToXY(chessBoard[5][5].X, chessBoard[5][5].Y);
 		printf("Luu");
 	}
-	else if(choice == 3) {
+	else if (choice == 3) {
 		setColor(0, 7);
 		goToXY(chessBoard[6][5].X - 1, chessBoard[6][5].Y);
 		printf("Thoat");
 	}
 	setColor();
-}
-
-void settingMenu(int choice) {
-	setColor();
-	goToXY(30, 14);
-	printf("Am thanh");
-	goToXY(30, 16);
-	printf("Thoat");
 }

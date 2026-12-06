@@ -13,11 +13,11 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Resource Files\savedGame">
+      <UniqueIdentifier>{b116d6ac-f472-4ad1-bfcd-721a12abb9a6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="settings.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="audio.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -39,12 +39,12 @@
     <ClCompile Include="main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="settings.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="resource.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="settings.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="audio.h">
@@ -68,5 +68,30 @@
     <ClInclude Include="view.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="settings.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="gameList.txt">
+      <Filter>Resource Files</Filter>
+    </Text>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="settings.cfg">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="savedGame\asbc">
+      <Filter>Resource Files\savedGame</Filter>
+    </None>
+    <None Include="savedGame\asdf">
+      <Filter>Resource Files\savedGame</Filter>
+    </None>
+    <None Include="savedGame\emptyFile">
+      <Filter>Resource Files\savedGame</Filter>
+    </None>
+    <None Include="savedGame\huy">
+      <Filter>Resource Files\savedGame</Filter>
+    </None>
   </ItemGroup>
 </Project>

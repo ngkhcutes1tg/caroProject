@@ -8,14 +8,13 @@
 #include <conio.h>
 
 static char *setName() {
-	for(int i = TOP + 2 * 4; i <= TOP + 2 * 7; ++i) {
-	    goToXY(LEFT + 4 * 2, i);
-	    for(int i = 1; i <= 33; ++i) {
-	        printf(" ");
-	    }
+	drawBoard();
+    goToXY(LEFT + 1, TOP + 5 * 2 + 1);
+	for (int i = 0; i < 47; ++i) {
+		printf(" ");
 	}
 	char name[51];
-    goToXY(LEFT + 4 * 2, TOP + 5 * 2 + 1);
+    goToXY(LEFT + 1, TOP + 5 * 2 + 1);
     printf("Nhap ten: ");
     if(!fgets(name, 51, stdin)) {
     	printf("Loi nhap ten hoac ten qua dai");
@@ -23,7 +22,6 @@ static char *setName() {
     }
     if(name[0] == '\0') {
     	printf("Ten game khong hop le");
-    	system("pause");
     	return NULL;
     }
     char *buffer = _strdup(name);
@@ -36,17 +34,16 @@ static void setList(char *name) {
 	errno_t err = fopen_s(&f, GAME_LIST, "a");
 	if (err != 0 || f == NULL) {
 		printf("Khong luu duoc game!\n");
+		return;
 	}
 	fprintf(f, "%s", name);
 	fclose(f);
 }
 
-static void setPath(char *name, int turn) {
+static void setPath(char *name, int turn, int count, int winX, int winY) {
 	char fullPath[62];
 	name[strcspn(name, "\r\n")] = '\0';
 	snprintf(fullPath, sizeof(fullPath), "%s%s", GAME_PATH, name);	
-	printf("%s\n", fullPath);
-	system("pause");
 	FILE* f = NULL;
 	errno_t err = fopen_s(&f, fullPath, "wt");
 	if(err != 0 || f == NULL) {
@@ -60,14 +57,17 @@ static void setPath(char *name, int turn) {
 		}
 		fprintf(f, "\n");
 	}
-	fprintf(f, "%d", turn);
+	fprintf(f, "%d\n", turn);
+	fprintf(f, "%d\n", count);
+	fprintf(f, "%d\n", winX);
+	fprintf(f, "%d", winY);
 	fclose(f);
 }
 
-void saveGame(int turn) {
+void saveGame(int turn, int count, int winX, int winY) {
 	char *name = setName();
 	setList(name);
-	setPath(name, turn);
+	setPath(name, turn, count, winX, winY);
 	free(name);
 	name = NULL;
 }

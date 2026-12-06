@@ -159,6 +159,16 @@
     <ClInclude Include="settings.h" />
     <ClInclude Include="view.h" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="gameList.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="savedGame\asbc" />
+    <None Include="savedGame\asdf" />
+    <None Include="savedGame\emptyFile" />
+    <None Include="savedGame\huy" />
+    <None Include="settings.cfg" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

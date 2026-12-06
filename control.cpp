@@ -25,15 +25,17 @@ void moveRight(int &currY) {
     currY++;
 }
 
-void newGame(int &currX, int &currY, int &turn) {
-    resetData(currX, currY, turn);
-    drawBoard();
-    processGame(currX, currY, turn);
+void newGame() {
+    int currX, currY, turn, count, winX, winY;
+    resetData(currX, currY, turn, count, winX, winY);
+    drawBoard(1, 0, 0, 0);
+    processGame(currX, currY, turn, count, winX, winY, 0);
 }
 
-void conGame(int &currX, int&currY, int &turn, char gameName[]) {
-    resetData(currX, currY, turn, 0, gameName);
-    drawBoard();
+void conGame(char gameName[]) {
+    int currX, currY, turn, count, winX, winY;
+    resetData(currX, currY, turn, count, winX, winY 0, gameName);
+    drawBoard(turn, count, winX, winY);
     processGame(currX, currY, turn);
 }
 
@@ -69,12 +71,11 @@ int finishGame() {
     return temp;
 }
 
-int controlMenu() {
+int controlMenu(int width, int height) {
 	static int choice = 1;
-    menu(choice);
+    menu(width, height, choice);
     while(1) {
         int command = _getch();
-        audioPlaySfx(sfxMove);
         if(command == 's' || command == 'S' || command == 'j' || command == 'J') {
             moveDown(choice);
         }
@@ -97,7 +98,8 @@ int controlMenu() {
         if(choice < 1) choice = 1;
         else if(choice > 4) choice = 4;
         else {
-            menu(choice);
+            menu(width, height, choice);
+            audioPlaySfx(sfxMove);
         }
     }
 }
@@ -108,7 +110,6 @@ int pauseGame() {
     int command, command2, temp = 1;
     do {
         command = _getch();
-        audioPlaySfx(sfxMove);
         if(command == 's' || command == 'S' || command == 'j' || command == 'J') {
             moveDown(temp);
         } 
@@ -117,7 +118,6 @@ int pauseGame() {
         }
         else if(command == 224 || command == 0) {
             command2 = _getch();
-            audioPlaySfx(sfxMove);
             switch(command2) {
                 case 72: 
                     moveUp(temp);
@@ -128,15 +128,21 @@ int pauseGame() {
         }
         if(temp < 1) temp = 1;
         else if(temp > 3) temp = 3;
-        pauseMenu(temp);
+        else {
+            pauseMenu(temp);
+            audioPlaySfx(sfxMove);
+        }
     }
     while(command != 13);
     showCursor();
     return temp;
 }
 
-void processGame(int &currX, int &currY, int &turn) {
+void processGame(int currX, int currY, int turn, int c, int wX, int wY, int isExist) {
     showCursor();
+    int count = count;
+    static int winX = wX, winY = wY;
+
     while(1) {
         int command = _getch();
         if(command != 27 && command != 13) {
@@ -163,32 +169,17 @@ void processGame(int &currX, int &currY, int &turn) {
                         moveRight(currY);
                 }
             }
-            audioPlaySfx(sfxMove);
             checkLegalMove(currX, currY);
         }
         else if(command == 27) {
             audioPlaySfx(sfxMove);
                 switch(pauseGame()) {
                     case 1: 
-                        drawBoard();
-                        for(int i = 0; i < BOARDSIZE; ++i) {
-                            for(int j = 0; j < BOARDSIZE; ++j) {
-                                if(chessBoard[i][j].mark == 1) {
-                                    goToXY(chessBoard[i][j].X, chessBoard[i][j].Y);
-                                    setColor(4, 0);
-                                    printf("X");
-                                }
-                                else if(chessBoard[i][j].mark == -1) {
-                                    goToXY(chessBoard[i][j].X, chessBoard[i][j].Y);
-                                    setColor(1, 0);
-                                    printf("O");                               
-                                }
-                            }
-                        }                       
+                        drawBoard(turn, count, winX, winY);
                         break;
                     case 2: {
                         showCursor();
-                        saveGame(turn);
+                        saveGame(turn, count, winX, winY, isExist);
                         hideCursor();
                         return;
                     }
@@ -215,6 +206,8 @@ void processGame(int &currX, int &currY, int &turn) {
             }
             else if(checkWin(currX, currY)) {
                 winPlayer(turn);
+                if (turn == 1) winX++;
+                else winY++;
                 audioPlaySfx(sfxWin);
                 hideCursor();
                 if(finishGame()) {
@@ -226,7 +219,49 @@ void processGame(int &currX, int &currY, int &turn) {
                     return;                   
                 }
             }
-            else turn = -turn;
+            else {
+                turn = -turn;
+                count++;
+
+                goToXY(50, 0);
+                printf("Tong so nuoc: %d", count);
+                goToXY(52, 2);
+                printf("Luot choi: ");
+
+                if (turn == 1) {
+                    setColor(4, 0);
+                    printf("X");
+
+                    for (int i = 0; i <= 1; ++i) {
+                        goToXY(120 - 2 - 16, 14 + i * 2);
+                        for (int j = 1; j <= 16; ++j) {
+                            printf(" ");
+                        }
+                    }
+
+                    goToXY(2, 14);
+                    printf("Nguoi choi X");
+                    goToXY(2, 16);
+                    printf("So lan thang: %d", winX);
+                }
+                else {
+                    setColor(1, 0);
+                    printf("O");
+
+                    for (int i = 0; i <= 1; ++i) {
+                        goToXY(2, 14 + i * 2);
+                        for (int j = 1; j <= 16; ++j) {
+                            printf(" ");
+                        }
+                    }
+
+                    goToXY(120 - 2 - 16, 14);
+                    printf("Nguoi choi O");
+                    goToXY(120 - 2 - 16, 16);
+                    printf("So lan thang: %d", winY);
+                }
+                goToXY(chessBoard[currX][currY].X, chessBoard[currX][currY].Y);
+            }
         }
     }
 }

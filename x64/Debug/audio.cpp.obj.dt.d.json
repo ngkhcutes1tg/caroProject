@@ -1,10 +1,10 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\huy\\documents\\workspace\\game\\carogame\\audio.cpp",
+        "Source": "c:\\users\\huy\\source\\repos\\carogame\\carogame\\audio.cpp",
         "ProvidedModule": "",
         "Includes": [
-            "c:\\users\\huy\\documents\\workspace\\game\\carogame\\miniaudio.h",
+            "c:\\users\\huy\\source\\repos\\carogame\\carogame\\miniaudio.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\stddef.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\corecrt.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vcruntime.h",
@@ -270,7 +270,7 @@
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\assert.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\assert.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\assert.h",
-            "c:\\users\\huy\\documents\\workspace\\game\\carogame\\audio.h"
+            "c:\\users\\huy\\source\\repos\\carogame\\carogame\\audio.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

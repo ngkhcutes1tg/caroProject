@@ -9,21 +9,22 @@
 #include <string.h>
 #include <conio.h>
 #include <stdlib.h>
+#define WIDTH 120 
+#define HEIGHT 30 
 
-int currX, currY, turn;
 point chessBoard[BOARDSIZE][BOARDSIZE];
 
 int main() {
     system("cls");
     fixConsole(); 
     resizeConsole(WIDTH, HEIGHT);
-    setFontSize(26);
+    setFontSize(22);
     hideCursor();
     audioLoad();
     audioInit();
     while(1) {
         system("cls");
-        switch(controlMenu()) {
+        switch(controlMenu(WIDTH, HEIGHT)) {
         case 1:     
             newGame(currX, currY, turn);
             break;
@@ -38,7 +39,9 @@ int main() {
             break;
         }
         case 3: {
-            int choice = settingsControl(2, settingsMenu);
+            system("cls");
+            settingsControl(2, settingsMenu);
+            //system("pause");
 		    break;
         }
         default:

@@ -3,8 +3,9 @@
 #include <string.h>
 #include "model.h"
 #include "view.h"
+#include "audio.h"
 
-int resetData(int &currX, int& currY, int &turn, int choice, char gameName[]) {
+int resetData(int &currX, int& currY, int& turn, int& count, int& winX, int& winY, int choice, char gameName[]) {
 	for(int i = 0; i < BOARDSIZE; ++i) {
 		for(int j = 0; j < BOARDSIZE; ++j) {
 			chessBoard[i][j].X = 4 * j + LEFT + 2;
@@ -15,6 +16,9 @@ int resetData(int &currX, int& currY, int &turn, int choice, char gameName[]) {
 	currX = 0;
 	currY = 0;
 	turn = 1;
+	count = 0;
+	winX = 0;
+	winY = 0;
 	if(!choice) {
 		char path[128];
 		snprintf(path, sizeof(path), "savedGame\\%s", gameName);
@@ -30,17 +34,24 @@ int resetData(int &currX, int& currY, int &turn, int choice, char gameName[]) {
 			}
 		}
 		fscanf_s(f, "%d", &turn);
+		fscanf_s(f, "%d", &count);
+		fscanf_s(f, "%d", &winX);
+		fscanf_s(f, "%d", &winY);
 		fclose(f);
 	}
 	return 1;
 }
 
 void checkLegalMove(int &currX, int &currY) {
-	if(currX < 0) currX = 0;
-	else if(currX > BOARDSIZE - 1) currX = BOARDSIZE - 1;
-	if(currY < 0) currY = 0;
-	else if(currY > BOARDSIZE - 1) currY = BOARDSIZE - 1;
-
+	if (currX < 0 || currX > BOARDSIZE - 1 || currY < 0 || currY > BOARDSIZE - 1) {
+		if (currX < 0) currX = 0;
+		else if (currX > BOARDSIZE - 1) currX = BOARDSIZE - 1;
+		if (currY < 0) currY = 0;
+		else if (currY > BOARDSIZE - 1) currY = BOARDSIZE - 1;
+	}
+	else {
+		audioPlaySfx(sfxMove);
+	}
 	goToXY(chessBoard[currX][currY].X, chessBoard[currX][currY].Y);
 }
 

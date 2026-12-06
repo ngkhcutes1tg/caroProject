@@ -1,12 +1,12 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\huy\\documents\\workspace\\game\\carogame\\loadgame.cpp",
+        "Source": "c:\\users\\huy\\source\\repos\\carogame\\carogame\\loadgame.cpp",
         "ProvidedModule": "",
         "Includes": [
-            "c:\\users\\huy\\documents\\workspace\\game\\carogame\\loadgame.h",
-            "c:\\users\\huy\\documents\\workspace\\game\\carogame\\view.h",
-            "c:\\users\\huy\\documents\\workspace\\game\\carogame\\control.h",
+            "c:\\users\\huy\\source\\repos\\carogame\\carogame\\loadgame.h",
+            "c:\\users\\huy\\source\\repos\\carogame\\carogame\\view.h",
+            "c:\\users\\huy\\source\\repos\\carogame\\carogame\\control.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\stdio.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\corecrt.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vcruntime.h",
