@@ -29,7 +29,7 @@ void setColor(int textColor, int bgColor) {
     SetConsoleTextAttribute(hConsole, (WORD)(bgColor << 4 | textColor));
 }
 
-void drawBoard(int turn, int count, int winX, int winY) {
+void drawBoard(int currX, int currY, int turn, int count, int winX, int winY) {
     system("cls");
 	for(int i = 0; i <= BOARDSIZE; ++i) {
 		for(int j = 0; j <= BOARDSIZE; ++j) {
@@ -58,30 +58,9 @@ void drawBoard(int turn, int count, int winX, int winY) {
 		}
 	}
 
-    goToXY(50, 0);
-    printf("Tong so nuoc: %d", count);
-	goToXY(52, 2);
-	printf("Luot choi: ");
-	if (turn == 1) {
-		setColor(4, 0);
-		printf("X");
-		goToXY(2, 14);
-		printf("Nguoi choi X");
-        goToXY(2, 16);
-        printf("So lan thang: %d", winX);
-		setColor();
-	}
-	else {
-		setColor(1, 0);
-		printf("O");
-		goToXY(120 - 2 - 19, 14);
-		printf("Nguoi choi O");
-        goToXY(2, 16);
-        printf("So lan thang: %d", winY);
-        setColor();
-	}
-
-	goToXY(chessBoard[0][0].X, chessBoard[0][0].Y);
+	stat(turn, count, winX, winY);
+	
+	goToXY(chessBoard[currX][currY].X, chessBoard[currX][currY].Y);
 }
 
 void fixConsole() {
@@ -245,6 +224,47 @@ void pauseMenu(int choice) {
 		setColor(0, 7);
 		goToXY(chessBoard[6][5].X - 1, chessBoard[6][5].Y);
 		printf("Thoat");
+	}
+	setColor();
+}
+
+void stat(int turn, int count, int winX, int winY) {
+	goToXY(50, 0);
+    printf("Tong so nuoc: %d", count);
+	goToXY(52, 2);
+	printf("Luot choi: ");
+
+	if (turn == 1) {
+		setColor(4, 0);
+		printf("X");
+
+		for (int i = 0; i <= 1; ++i) {
+			goToXY(120 - 2 - 19, 14 + 2 * i);
+			for (int j = 0; j < 19; ++j) {
+					printf(" ");
+			}
+		}
+
+		goToXY(2, 14);
+		printf("Nguoi choi X"); 
+        goToXY(2, 16);
+        printf("So lan thang: %d", winX);
+	}
+	else {
+		setColor(1, 0);
+		printf("O");
+
+		for (int i = 0; i <= 1; ++i) {
+			goToXY(2, 14 + 2 * i);
+			for (int j = 0; j < 19; ++j) {
+				printf(" ");
+			}
+		}
+
+		goToXY(120 - 2 - 19, 14);
+		printf("Nguoi choi O");
+        goToXY(120 - 2 - 19, 16);
+        printf("So lan thang: %d", winY);
 	}
 	setColor();
 }

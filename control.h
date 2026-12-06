@@ -7,6 +7,6 @@ void moveRight(int&);
 int finishGame();
 int pauseGame();
 int controlMenu(int, int);
-void processGame(int, int, int, int, int, int, int);
+void processGame(int, int, int, int, int, int, int, char* = 0);
 void newGame();
-void conGame(int&, int&, int&, char[]);
+void conGame(char*);

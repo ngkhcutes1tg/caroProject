@@ -26,17 +26,17 @@ void moveRight(int &currY) {
 }
 
 void newGame() {
-    int currX, currY, turn, count, winX, winY;
-    resetData(currX, currY, turn, count, winX, winY);
-    drawBoard(1, 0, 0, 0);
+    int currX = 0, currY = 0, turn, count, winX, winY;
+    resetData(turn, count, winX, winY);
+    drawBoard(0, 0, 1, 0, 0, 0);
     processGame(currX, currY, turn, count, winX, winY, 0);
 }
 
-void conGame(char gameName[]) {
-    int currX, currY, turn, count, winX, winY;
-    resetData(currX, currY, turn, count, winX, winY 0, gameName);
-    drawBoard(turn, count, winX, winY);
-    processGame(currX, currY, turn);
+void conGame(char* gameName) {
+    int currX = 0, currY = 0, turn, count, winX, winY;
+    resetData(turn, count, winX, winY, 0, gameName);
+    drawBoard(0, 0, turn, count, winX, winY);
+    processGame(currX, currY, turn, count, winX, winY, 1, gameName);
 }
 
 int finishGame() {
@@ -138,9 +138,8 @@ int pauseGame() {
     return temp;
 }
 
-void processGame(int currX, int currY, int turn, int c, int wX, int wY, int isExist) {
+void processGame(int currX, int currY, int turn, int count, int wX, int wY, int isExist, char* gameName) {
     showCursor();
-    int count = count;
     static int winX = wX, winY = wY;
 
     while(1) {
@@ -175,11 +174,12 @@ void processGame(int currX, int currY, int turn, int c, int wX, int wY, int isEx
             audioPlaySfx(sfxMove);
                 switch(pauseGame()) {
                     case 1: 
-                        drawBoard(turn, count, winX, winY);
+                        drawBoard(currX, currY, turn, count, winX, winY);
                         break;
                     case 2: {
                         showCursor();
-                        saveGame(turn, count, winX, winY, isExist);
+	                    drawBoard(currX, currY, turn, count, winX, winY);
+                        saveGame(turn, count, winX, winY, isExist, gameName);
                         hideCursor();
                         return;
                     }
@@ -196,7 +196,7 @@ void processGame(int currX, int currY, int turn, int c, int wX, int wY, int isEx
                 audioPlaySfx(sfxDraw);
                 hideCursor();
                 if(finishGame()) {
-                    newGame(currX, currY, turn);
+                    newGame();
                     return;
                 }
                 else {
@@ -211,7 +211,7 @@ void processGame(int currX, int currY, int turn, int c, int wX, int wY, int isEx
                 audioPlaySfx(sfxWin);
                 hideCursor();
                 if(finishGame()) {
-                    newGame(currX, currY, turn);
+                    newGame();
                     return;
                 }
                 else {
@@ -222,44 +222,7 @@ void processGame(int currX, int currY, int turn, int c, int wX, int wY, int isEx
             else {
                 turn = -turn;
                 count++;
-
-                goToXY(50, 0);
-                printf("Tong so nuoc: %d", count);
-                goToXY(52, 2);
-                printf("Luot choi: ");
-
-                if (turn == 1) {
-                    setColor(4, 0);
-                    printf("X");
-
-                    for (int i = 0; i <= 1; ++i) {
-                        goToXY(120 - 2 - 16, 14 + i * 2);
-                        for (int j = 1; j <= 16; ++j) {
-                            printf(" ");
-                        }
-                    }
-
-                    goToXY(2, 14);
-                    printf("Nguoi choi X");
-                    goToXY(2, 16);
-                    printf("So lan thang: %d", winX);
-                }
-                else {
-                    setColor(1, 0);
-                    printf("O");
-
-                    for (int i = 0; i <= 1; ++i) {
-                        goToXY(2, 14 + i * 2);
-                        for (int j = 1; j <= 16; ++j) {
-                            printf(" ");
-                        }
-                    }
-
-                    goToXY(120 - 2 - 16, 14);
-                    printf("Nguoi choi O");
-                    goToXY(120 - 2 - 16, 16);
-                    printf("So lan thang: %d", winY);
-                }
+                stat(turn, count, winX, winY);
                 goToXY(chessBoard[currX][currY].X, chessBoard[currX][currY].Y);
             }
         }

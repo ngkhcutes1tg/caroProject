@@ -5,7 +5,7 @@
 #include "view.h"
 #include "audio.h"
 
-int resetData(int &currX, int& currY, int& turn, int& count, int& winX, int& winY, int choice, char gameName[]) {
+int resetData(int& turn, int& count, int& winX, int& winY, int choice, char* gameName) {
 	for(int i = 0; i < BOARDSIZE; ++i) {
 		for(int j = 0; j < BOARDSIZE; ++j) {
 			chessBoard[i][j].X = 4 * j + LEFT + 2;
@@ -13,12 +13,8 @@ int resetData(int &currX, int& currY, int& turn, int& count, int& winX, int& win
 			chessBoard[i][j].mark = 0;
 		}
 	}
-	currX = 0;
-	currY = 0;
+	count = winX = winY = 0;
 	turn = 1;
-	count = 0;
-	winX = 0;
-	winY = 0;
 	if(!choice) {
 		char path[128];
 		snprintf(path, sizeof(path), "savedGame\\%s", gameName);

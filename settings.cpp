@@ -79,7 +79,7 @@ int settingsControl(int boundary, void (*print)(int)) {
 		command = _getch();
 		if (command == 'w' || command == 'W' || command == 'k' || command == 'K' || command == 'a' || command == 'A') moveUp(choice);
 		else if (command == 's' || command == 'S' || command == 'j' || command == 'J' || command == 'd' || command == 'D') moveDown(choice);
-		else if (command == 0 || command == 0 == 224) {
+		else if (command == 0 || command == 224) {
 			int command2 = _getch();
 			switch (command2) {
 			case 72:

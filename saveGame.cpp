@@ -8,7 +8,6 @@
 #include <conio.h>
 
 static char *setName() {
-	drawBoard();
     goToXY(LEFT + 1, TOP + 5 * 2 + 1);
 	for (int i = 0; i < 47; ++i) {
 		printf(" ");
@@ -64,10 +63,15 @@ static void setPath(char *name, int turn, int count, int winX, int winY) {
 	fclose(f);
 }
 
-void saveGame(int turn, int count, int winX, int winY) {
-	char *name = setName();
-	setList(name);
-	setPath(name, turn, count, winX, winY);
-	free(name);
-	name = NULL;
+void saveGame(int turn, int count, int winX, int winY, int isExist, char* gameName) {
+	if (!isExist) {
+		char *name = setName();
+		setList(name);
+		setPath(name, turn, count, winX, winY);
+		free(name);
+		name = NULL;
+	}
+	else {
+		setPath(gameName, turn, count, winX, winY);
+	}
 }

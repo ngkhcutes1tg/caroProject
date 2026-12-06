@@ -26,14 +26,14 @@ int main() {
         system("cls");
         switch(controlMenu(WIDTH, HEIGHT)) {
         case 1:     
-            newGame(currX, currY, turn);
+            newGame();
             break;
         case 2: {
             system("cls");
             loadGame();
             gameList(0); 
             char *buffer = getGameName();
-            conGame(currX, currY, turn, buffer);
+            conGame(buffer);
             free(buffer);
             buffer = NULL;
             break;
