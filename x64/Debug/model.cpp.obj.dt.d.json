@@ -1,7 +1,7 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\kieug\\source\\repos\\caroproject\\caroproject\\model.cpp",
+        "Source": "c:\\users\\huy\\source\\repos\\carogame\\carogame\\model.cpp",
         "ProvidedModule": "",
         "Includes": [
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\stdio.h",
@@ -238,9 +238,9 @@
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\mcx.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\imm.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\ime_cmodes.h",
-            "c:\\users\\kieug\\source\\repos\\caroproject\\caroproject\\model.h",
-            "c:\\users\\kieug\\source\\repos\\caroproject\\caroproject\\view.h",
-            "c:\\users\\kieug\\source\\repos\\caroproject\\caroproject\\audio.h"
+            "c:\\users\\huy\\source\\repos\\carogame\\carogame\\model.h",
+            "c:\\users\\huy\\source\\repos\\carogame\\carogame\\view.h",
+            "c:\\users\\huy\\source\\repos\\carogame\\carogame\\audio.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

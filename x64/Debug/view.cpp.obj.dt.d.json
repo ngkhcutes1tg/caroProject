@@ -1,7 +1,7 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\kieug\\source\\repos\\caroproject\\caroproject\\view.cpp",
+        "Source": "c:\\users\\huy\\source\\repos\\carogame\\carogame\\view.cpp",
         "ProvidedModule": "",
         "Includes": [
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\stdio.h",
@@ -262,7 +262,7 @@
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\malloc.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\zmmintrin.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\ammintrin.h",
-            "c:\\users\\kieug\\source\\repos\\caroproject\\caroproject\\view.h"
+            "c:\\users\\huy\\source\\repos\\carogame\\carogame\\view.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

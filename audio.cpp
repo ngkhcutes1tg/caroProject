@@ -92,12 +92,15 @@ void audioLoad() {
 	}
 
 	int mv, sv, mm, sm;
-	if(fscanf_s(f, "%d %d %d %d", &mv, &sv, &mm, &sm) == 4) {
+	if(fscanf_s(f, "%d%d%d%d", &mv, &sv, &mm, &sm) == 4) {
 		musicVolume = clamp100(mv);
 		sfxVolume = clamp100(sv);
 		musicMuted = mm;
 		sfxMuted = sm;
 		if(ready) applyAudio();
+	}
+	else {
+		printf("Loi nap file am thanh");
 	}
 	fclose(f);
 }

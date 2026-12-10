@@ -229,6 +229,7 @@ void pauseMenu(int choice) {
 }
 
 void stat(int turn, int count, int winX, int winY) {
+	setColor();
 	goToXY(50, 0);
     printf("Tong so nuoc: %d", count);
 	goToXY(52, 2);
@@ -267,4 +268,19 @@ void stat(int turn, int count, int winX, int winY) {
         printf("So lan thang: %d", winY);
 	}
 	setColor();
+}
+
+void modeMenu(int choice) {
+    goToXY(0, 0);
+    printf("Choi voi may");
+    goToXY(0, 2);
+    printf("Choi voi nguoi");
+
+    goToXY(0, choice * 2);
+    setColor(0, 7);
+    if (choice == 0) {
+        printf("Choi voi may");
+    }
+    else printf("Choi voi nguoi");
+    setColor();
 }

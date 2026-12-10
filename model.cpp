@@ -60,36 +60,36 @@ int checkDraw() {
 	return 1;
 }
 
+int insideBoard(int x, int y) {
+	return x >= 0 && x < BOARDSIZE - 1 && y >= 0 && y < BOARDSIZE - 1;
+}
+
 int checkWin(int currX, int currY) {
-	int h[] = {0, 0, -1, 1, -1, 1, -1, 1};
-	int k[] = {1, -1, 0, 0, -1, 1, 1, -1};
-	for(int i = 0; i < 8; ++i) {
-		int ver = currY + h[i], hor = currX + k[i];
-		if(currX >= 0 && currX < BOARDSIZE && currY >= 0 && currY < BOARDSIZE && chessBoard[currX][currY].mark == chessBoard[hor][ver].mark) {
-			int count = 0, ver2 = 0, hor2 = 0, flag = 1;
-			if(i % 2 == 0) {
-				ver2 = currY + h[i + 1];
-				hor2 = currX + k[i + 1];
-				flag = 0;
-			}
-			int j = 0;
-			while(j < 4 && count < 4) {
-				if(ver >= 0 && ver < BOARDSIZE && hor >= 0 && hor < BOARDSIZE && chessBoard[currX][currY].mark == chessBoard[hor][ver].mark) {
-					count++;
-					ver += h[i];
-					hor += k[i];
-				}
-				if(i % 2 == 0 && ver2 >= 0 && ver2 < BOARDSIZE && hor2 >= 0 && hor2 < BOARDSIZE && chessBoard[currX][currY].mark == chessBoard[hor2][ver2].mark) {
-					count++;
-					ver2 += h[i + 1];
-					hor2 += k[i + 1];
-				}
-				j++;
-			}	
-			if(count == 4) {
-				return 1;
-			}
+	int dx[] = { 1, 0, 1,  1 };
+	int dy[] = { 0, 1, 1, -1 };
+	int mark = chessBoard[currX][currY].mark;
+
+	for (int d = 0; d < 4; ++d) {
+		int count = 1; // tính cả ô vừa đánh
+
+		// Đếm theo chiều dương
+		int x = currX + dx[d], y = currY + dy[d];
+		while (insideBoard(x, y) && chessBoard[x][y].mark == mark) {
+			count++;
+			x += dx[d];
+			y += dy[d];
 		}
+
+		// Đếm theo chiều âm
+		x = currX - dx[d];
+		y = currY - dy[d];
+		while (insideBoard(x, y) && chessBoard[x][y].mark == mark) {
+			count++;
+			x -= dx[d];
+			y -= dy[d];
+		}
+
+		if (count >= 5) return 1;
 	}
 	return 0;
 }

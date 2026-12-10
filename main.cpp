@@ -39,13 +39,13 @@ int main() {
             break;
         }
         case 3: {
-            system("cls");
             int choice;
-            do {
+            system("cls");
+            while(1) {
                 choice = settingsControl();
+                if (choice == 2) break;
                 audioControl(choice);
-            } while (choice != 3);
-            //system("pause");
+            } 
 		    break;
         }
         default:

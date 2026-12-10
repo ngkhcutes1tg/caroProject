@@ -25,8 +25,37 @@ void moveRight(int &currY) {
     currY++;
 }
 
+int modeControl() {
+    modeMenu(0);
+    int choice = 0;
+    int command = _getch();
+    while (command != 13) {
+        if (command == 'w' || command == 'W')
+            choice--;
+        else if (command == 's' || command == 'S')
+            choice++;
+        else if (command == 0 || command == 224) {
+            int command2 = _getch();
+            switch (command2) {
+            case 72: 
+                choice--;
+            case 80:
+                choice++;
+            }
+        }
+        if (choice < 0) choice = 0;
+        else if (choice > 1) choice = 1;
+        else {
+            modeMenu(choice);
+        }
+    }
+    return choice;
+}
+
 void newGame() {
     int currX = 0, currY = 0, turn, count, winX, winY;
+    system("cls");
+    if(modeControl == 1)
     resetData(turn, count, winX, winY);
     drawBoard(0, 0, 1, 0, 0, 0);
     processGame(currX, currY, turn, count, winX, winY, 0);

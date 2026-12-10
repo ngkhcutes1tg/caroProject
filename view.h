@@ -20,3 +20,4 @@ void endMenu(int = 1);
 void menu(int, int, int = 1);
 void pauseMenu(int = 1);
 void stat(int, int, int, int);
+void modeMenu(int);

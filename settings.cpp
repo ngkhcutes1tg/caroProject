@@ -74,10 +74,10 @@ void settingsMenu(int choice) {
 }
 
 int settingsControl() {
-	int choice = 0;
+	static int choice = 0;
 	int command = 0;
 
-	settingsMenu(command);
+	settingsMenu(choice);
 	do {
 		command = _getch();
 		if (command == 'w' || command == 'W' || command == 'k' || command == 'K') moveUp(choice);
@@ -94,7 +94,7 @@ int settingsControl() {
 			}
 		}
 		if (choice < 0) choice = 0;
-		else if (choice > 3) choice = 3;
+		else if (choice > 2) choice = 2;
 		else settingsMenu(choice);
 	} while (command != 13);
 	return choice;
@@ -107,10 +107,12 @@ void audioMenu(int type, int choice, int audioVolume, int audioMuted, char* audi
 	setColor();
 	printf("%s", audioType);
 	for(int i = 1; i <= 10; ++i) {
-		if (i <= audioVolume) setColor(0, 2);
+		if (i <= audioVolume) setColor(7, 2);
 		else setColor();
 		printf(" ");
 	}
+
+	setColor();
 	printf("|  ");
 
 	printf("%s", mutedType);
@@ -121,12 +123,14 @@ void audioMenu(int type, int choice, int audioVolume, int audioMuted, char* audi
 		goToXY(0, type * 2);
 		printf("%s", audioType);
 		for(int i = 1; i <= 10; ++i) {
-			if (i <= audioVolume) setColor(2, 0);
+			if (i <= audioVolume) setColor(0, 2);
 			else setColor(0, 7);
 			printf(" ");
 		}
 		setColor(0, 7);
-		printf("|  ");
+		printf("|");
+		setColor();
+		printf("  ");
 	}
 	else {
 		goToXY(strlen(audioType) + 10 + strlen("|  "), type * 2);
@@ -154,6 +158,8 @@ void audioControl(int type) {
 
 	int choice = 0;
 	int command;
+
+	audioMenu(type, choice, audioVolume, audioMuted, audioType, mutedType);
 
 	do {
 		command = _getch();
@@ -210,27 +216,48 @@ void audioVolumeControl(int type) {
 			}
 		}
 
-		goToXY(strlen(audioType), type * 2);
+		if (audioVolume < 0) audioVolume = 0;
+		else if (audioVolume > 100) audioVolume = 100;
+		else {
+			goToXY(strlen(audioType), type * 2);
 
-		for (int i = 1; i <= 10; ++i) {
-			if (i <= audioVolume / 10) setColor(0, 2);
-			else setColor();
-			printf(" ");
+			for (int i = 1; i <= 10; ++i) {
+				if (i <= audioVolume / 10) setColor(0, 2);
+				else setColor();
+				printf(" ");
+			}
+
+			audioPlaySfx(sfxMove);
+
+			if (type == 0) {
+				audioSetMusicVolume(audioVolume);
+			}
+			else {
+				audioSetSfxVolume(audioVolume);
+			}
 		}
-
-		if (audioVolume >= 0 && audioVolume <= 100) audioPlaySfx(sfxMove);
-
-		audioSetMusicMuted(audioVolume);
 
 	} while (command != 13);
 
 	setColor();
 }
 
+void state(int muted) {
+	if (muted) printf("Bat");
+	else printf("Tat");
+}
+
+void audio(int type) {
+	if (type == 0) printf(" nhac");
+	else printf(" tieng");
+}
+
 void audioMutedControl(int type) {
 	int audioMuted;
 	char mutedType[10];
 	char audioType[30];
+
+	setColor(0, 7);
 
 	if (type == 0) {
 		audioMuted = audioIsMusicMuted();
@@ -240,8 +267,13 @@ void audioMutedControl(int type) {
 	else {
 		audioMuted = audioIsSfxMuted();
 		strcpy_s(mutedType, sizeof(mutedType), "Tat tieng");
-		strcpy_s(audioType, sizeof(audioType), "Am luong hieu ung: |");
+		strcpy_s(audioType, sizeof(audioType), "Am luong hieu ung am thanh: |");
 	}
+
+	goToXY(strlen(audioType) + 10 + strlen("|  "), type * 2);
+
+	audio(type);
+	state(1 - audioMuted);
 
 	int command;
 	do {
@@ -266,18 +298,10 @@ void audioMutedControl(int type) {
 		else {
 			audioPlaySfx(sfxMove);
 			goToXY(strlen(audioType) + 10 + strlen("|  "), type * 2);
-			if (audioMuted == 1 && type == 0) {
-				printf("Tat nhac");
-			}
-			else if (audioMuted == 0 && type == 0) {
-				printf("Bat nhac");
-			}
-			else if (audioMuted == 1 && type == 1) {
-				printf("Tat tieng");
-			}
-			else if (audioMuted == 0 && type == 1) {
-				printf("Bat tieng");
-			}
+
+			state(audioMuted);
+			audio(type);
+
 			if (type == 0) {
 				audioSetMusicMuted(audioMuted);
 			}

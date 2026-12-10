@@ -1,5 +1,4 @@
 ﻿C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(550,5): warning MSB8028: The intermediate directory (x64\Debug\) contains files shared from another project (caroProject.vcxproj).  This can lead to incorrect clean and rebuild behavior.
-  main.cpp
   settings.cpp
 C:\Users\huy\source\repos\caroGame\caroGame\settings.cpp(8,9): warning C4005: 'TOP': macro redefinition
       C:\Users\huy\source\repos\caroGame\caroGame\view.h(4,9):
@@ -9,8 +8,8 @@ C:\Users\huy\source\repos\caroGame\caroGame\settings.cpp(9,9): warning C4005: 'L
       C:\Users\huy\source\repos\caroGame\caroGame\view.h(3,9):
       see previous definition of 'LEFT'
   
-C:\Users\huy\source\repos\caroGame\caroGame\settings.cpp(132,33): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
-C:\Users\huy\source\repos\caroGame\caroGame\settings.cpp(213,16): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
-C:\Users\huy\source\repos\caroGame\caroGame\settings.cpp(268,34): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
-  Generating Code...
+C:\Users\huy\source\repos\caroGame\caroGame\settings.cpp(136,33): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\huy\source\repos\caroGame\caroGame\settings.cpp(222,17): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\huy\source\repos\caroGame\caroGame\settings.cpp(273,32): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\huy\source\repos\caroGame\caroGame\settings.cpp(300,34): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
   caroGame.vcxproj -> C:\Users\huy\source\repos\caroGame\x64\Debug\caroGame.exe

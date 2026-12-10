@@ -81,16 +81,7 @@
     <None Include="settings.cfg">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="savedGame\asbc">
-      <Filter>Resource Files\savedGame</Filter>
-    </None>
-    <None Include="savedGame\asdf">
-      <Filter>Resource Files\savedGame</Filter>
-    </None>
     <None Include="savedGame\emptyFile">
-      <Filter>Resource Files\savedGame</Filter>
-    </None>
-    <None Include="savedGame\huy">
       <Filter>Resource Files\savedGame</Filter>
     </None>
   </ItemGroup>
