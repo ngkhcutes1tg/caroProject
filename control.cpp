@@ -25,47 +25,58 @@ void moveRight(int &currY) {
     currY++;
 }
 
-int modeControl() {
-    modeMenu(0);
-    int choice = 0;
-    int command = _getch();
-    while (command != 13) {
-        if (command == 'w' || command == 'W')
-            choice--;
-        else if (command == 's' || command == 'S')
-            choice++;
-        else if (command == 0 || command == 224) {
-            int command2 = _getch();
-            switch (command2) {
-            case 72: 
-                choice--;
-            case 80:
-                choice++;
-            }
-        }
-        if (choice < 0) choice = 0;
-        else if (choice > 1) choice = 1;
-        else {
-            modeMenu(choice);
-        }
-    }
-    return choice;
-}
+//int modeControl() {
+//    modeMenu(0);
+//    int choice = 0;
+//    int command = _getch();
+//    while (command != 13) {
+//        if (command == 'w' || command == 'W')
+//            choice--;
+//        else if (command == 's' || command == 'S')
+//            choice++;
+//        else if (command == 0 || command == 224) {
+//            int command2 = _getch();
+//            switch (command2) {
+//            case 72: 
+//                choice--;
+//            case 80:
+//                choice++;
+//            }
+//        }
+//        if (choice < 0) choice = 0;
+//        else if (choice > 1) choice = 1;
+//        else {
+//            modeMenu(choice);
+//        }
+//    }
+//    return choice;
+//}
 
-void newGame() {
-    int currX = 0, currY = 0, turn, count, winX, winY;
-    system("cls");
-    if(modeControl == 1)
-    resetData(turn, count, winX, winY);
-    drawBoard(0, 0, 1, 0, 0, 0);
-    processGame(currX, currY, turn, count, winX, winY, 0);
+//void PvE() {
+//    int currX = 0, currY = 0, turn, count, winX, winY, mode = 1;
+//    do {
+//		system("cls");
+//		resetData(turn, count, winX, winY, mode);
+//		drawBoard(0, 0, 1, 0, 0, 0);
+//    } while (processGame(currX, currY, turn, count, 1, winX, winY, 0) == 1);
+//}
+ 
+void PvP() {
+    int currX = 0, currY = 0, turn, count, winX, winY, mode = 0;
+    do {
+		system("cls");
+		resetData(turn, count, winX, winY);
+		drawBoard(0, 0, 1, 0, 0, 0);
+    } while (processGame(currX, currY, turn, count, 0, winX, winY, 0) == 1);
 }
 
 void conGame(char* gameName) {
-    int currX = 0, currY = 0, turn, count, winX, winY;
-    resetData(turn, count, winX, winY, 0, gameName);
-    drawBoard(0, 0, turn, count, winX, winY);
-    processGame(currX, currY, turn, count, winX, winY, 1, gameName);
+    int currX = 0, currY = 0, turn, count, winX, winY, choice;
+    do {
+		resetData(turn, count, winX, winY, 0, gameName);
+		drawBoard(0, 0, turn, count, winX, winY);
+        choice = processGame(currX, currY, turn, count, winX, winY, 1, gameName) == 1;
+    } while (choice == 1);
 }
 
 int finishGame() {
@@ -101,7 +112,7 @@ int finishGame() {
 }
 
 int controlMenu(int width, int height) {
-	static int choice = 1;
+	static int choice = 0;
     menu(width, height, choice);
     while(1) {
         int command = _getch();
@@ -124,7 +135,7 @@ int controlMenu(int width, int height) {
         else if(command == 13) {
             return choice;
         } 
-        if(choice < 1) choice = 1;
+        if(choice < 0) choice = 0;
         else if(choice > 4) choice = 4;
         else {
             menu(width, height, choice);
@@ -167,55 +178,55 @@ int pauseGame() {
     return temp;
 }
 
-void processGame(int currX, int currY, int turn, int count, int wX, int wY, int isExist, char* gameName) {
+int processGame(int currX, int currY, int turn, int count, int wX, int wY, int isExist, char* gameName) {
     showCursor();
     static int winX = wX, winY = wY;
 
     while(1) {
         int command = _getch();
-        if(command != 27 && command != 13) {
-            if(command == 'w' || command == 'W' || command == 'k' || command == 'K') moveUp(currX);
-            else if(command == 's' || command == 'S' || command == 'j' || command == 'J') 
-                moveDown(currX);
-            else if(command == 'a' || command == 'A' || command == 'h' || command == 'H')
-                moveLeft(currY);
-            else if(command == 'd' || command == 'D' || command == 'l' || command == 'L')
-                moveRight(currY);
-            else if(command == 0 || command == 224) {
-                int command2 = _getch();
-                switch(command2) {
-                    case 72:
-                        moveUp(currX);
-                        break;
-                    case 80:
-                        moveDown(currX);
-                        break;
-                    case 75:
-                        moveLeft(currY);
-                        break;
-                    default: 
-                        moveRight(currY);
-                }
-            }
-            checkLegalMove(currX, currY);
-        }
-        else if(command == 27) {
+		if (command != 27 && command != 13) {
+			if (command == 'w' || command == 'W' || command == 'k' || command == 'K') moveUp(currX);
+			else if (command == 's' || command == 'S' || command == 'j' || command == 'J')
+				moveDown(currX);
+			else if (command == 'a' || command == 'A' || command == 'h' || command == 'H')
+				moveLeft(currY);
+			else if (command == 'd' || command == 'D' || command == 'l' || command == 'L')
+				moveRight(currY);
+			else if (command == 0 || command == 224) {
+				int command2 = _getch();
+				switch (command2) {
+				case 72:
+					moveUp(currX);
+					break;
+				case 80:
+					moveDown(currX);
+					break;
+				case 75:
+					moveLeft(currY);
+					break;
+				default:
+					moveRight(currY);
+				}
+			}
+			checkLegalMove(currX, currY);
+		}
+        if(command == 27) {
             audioPlaySfx(sfxMove);
-                switch(pauseGame()) {
-                    case 1: 
-                        drawBoard(currX, currY, turn, count, winX, winY);
-                        break;
-                    case 2: {
-                        showCursor();
-	                    drawBoard(currX, currY, turn, count, winX, winY);
-                        saveGame(turn, count, winX, winY, isExist, gameName);
-                        hideCursor();
-                        return;
-                    }
-                    default:    
-                        hideCursor();
-                        return;
-                }
+			switch(pauseGame()) {
+				case 1: 
+					drawBoard(currX, currY, turn, count, winX, winY);
+					break;
+				case 2: {
+					showCursor();
+					drawBoard(currX, currY, turn, count, winX, winY);
+					saveGame(turn, count, winX, winY, isExist, gameName);
+					hideCursor();
+					return 2;
+				}
+				default:    
+					hideCursor();
+					return 0;
+			}
         } 
         else if(command == 13 && checkLegalEnter(turn, currX, currY)) {
             printChessChar(turn);
@@ -225,12 +236,11 @@ void processGame(int currX, int currY, int turn, int count, int wX, int wY, int 
                 audioPlaySfx(sfxDraw);
                 hideCursor();
                 if(finishGame()) {
-                    newGame();
-                    return;
+                    return 1;
                 }
                 else {
                     setColor();
-                    return;                   
+                    return 0;                   
                 }
             }
             else if(checkWin(currX, currY)) {
@@ -240,12 +250,11 @@ void processGame(int currX, int currY, int turn, int count, int wX, int wY, int 
                 audioPlaySfx(sfxWin);
                 hideCursor();
                 if(finishGame()) {
-                    newGame();
-                    return;
+                    return 1;
                 }
                 else {
                     setColor();
-                    return;                   
+                    return 0;                   
                 }
             }
             else {

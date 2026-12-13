@@ -25,8 +25,11 @@ int main() {
     while(1) {
         system("cls");
         switch(controlMenu(WIDTH, HEIGHT)) {
-        case 1:     
-            newGame();
+        case 0:     
+            PvP();
+            break;
+        case 1:
+            PvP();
             break;
         case 2: {
             system("cls");

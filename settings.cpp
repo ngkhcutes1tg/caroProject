@@ -9,7 +9,7 @@
 #define LEFT
 
 void settingsMenu(int choice) {
-	int music = audioGetMusicVolume() / 10, sfx = audioGetSfxVolume() / 10, musicMuted = audioIsMusicMuted(), sfxMuted = audioIsMusicMuted();
+	int music = audioGetMusicVolume() / 10, sfx = audioGetSfxVolume() / 10, musicMuted = audioIsMusicMuted(), sfxMuted = audioIsSfxMuted();
 
 	goToXY(0, 0);
 	printf("Am luong nhac nen: |");
@@ -20,7 +20,7 @@ void settingsMenu(int choice) {
 	}
 	setColor();
 	printf("|  ");
-	if (!musicMuted)
+	if (musicMuted)
 		printf("Tat nhac");
 	else printf("Bat nhac");
 
@@ -33,7 +33,7 @@ void settingsMenu(int choice) {
 	}
 	setColor();
 	printf("|  ");
-	if (!sfxMuted)
+	if (sfxMuted)
 		printf("Tat tieng");
 	else printf("Bat tieng");
 	
@@ -52,7 +52,7 @@ void settingsMenu(int choice) {
 		}
 		setColor(0, 7);
 		printf("|  ");
-		if (!musicMuted)
+		if (musicMuted)
 			printf("Tat nhac");
 		else printf("Bat nhac");
 	}
@@ -65,9 +65,9 @@ void settingsMenu(int choice) {
 		}
 		setColor(0, 7);
 		printf("|  ");
-		if (!sfxMuted) 
+		if (sfxMuted) 
 			printf("Tat tieng\n");
-		else printf("Tat tieng\n");
+		else printf("Bat tieng\n");
 	}
 	else printf("Thoat");
 	setColor();
@@ -95,7 +95,10 @@ int settingsControl() {
 		}
 		if (choice < 0) choice = 0;
 		else if (choice > 2) choice = 2;
-		else settingsMenu(choice);
+		else {
+			settingsMenu(choice);
+			audioPlaySfx(sfxMove);
+		}
 	} while (command != 13);
 	return choice;
 }
@@ -147,13 +150,15 @@ void audioControl(int type) {
 		audioVolume = audioGetMusicVolume();
 		audioMuted = audioIsMusicMuted();
 		strcpy_s(audioType, sizeof(audioType), "Am luong nhac nen: |");
-		strcpy_s(mutedType, "Tat nhac");
+		if(audioMuted) strcpy_s(mutedType, sizeof(mutedType), "Tat nhac");
+		else strcpy_s(mutedType, sizeof(mutedType), "Bat nhac");
 	}
 	else {
 		audioVolume = audioGetSfxVolume();
 		audioMuted = audioIsSfxMuted();
 		strcpy_s(audioType, "Am luong hieu ung am thanh: |");
-		strcpy_s(mutedType, "Tat tieng");
+		if(audioMuted) strcpy_s(mutedType, "Tat tieng");
+		else strcpy_s(mutedType, sizeof(mutedType), "Bat tieng");
 	}
 
 	int choice = 0;
@@ -180,7 +185,10 @@ void audioControl(int type) {
 
 		if (choice < 0) choice = 0;
 		else if (choice > 1) choice = 1;
-		else audioMenu(type, choice, audioVolume, audioMuted, audioType, mutedType);
+		else {
+			audioMenu(type, choice, audioVolume, audioMuted, audioType, mutedType);
+			audioPlaySfx(sfxMove);
+		}
 	} while (command != 13);
 
 	if (choice == 0) audioVolumeControl(type);
@@ -243,13 +251,8 @@ void audioVolumeControl(int type) {
 }
 
 void state(int muted) {
-	if (muted) printf("Bat");
+	if (!muted) printf("Bat");
 	else printf("Tat");
-}
-
-void audio(int type) {
-	if (type == 0) printf(" nhac");
-	else printf(" tieng");
 }
 
 void audioMutedControl(int type) {
@@ -261,19 +264,14 @@ void audioMutedControl(int type) {
 
 	if (type == 0) {
 		audioMuted = audioIsMusicMuted();
-		strcpy_s(mutedType, sizeof(mutedType), "Tat nhac");
 		strcpy_s(audioType, sizeof(audioType), "Am luong nhac nen: |");
 	}
 	else {
 		audioMuted = audioIsSfxMuted();
-		strcpy_s(mutedType, sizeof(mutedType), "Tat tieng");
 		strcpy_s(audioType, sizeof(audioType), "Am luong hieu ung am thanh: |");
 	}
 
 	goToXY(strlen(audioType) + 10 + strlen("|  "), type * 2);
-
-	audio(type);
-	state(1 - audioMuted);
 
 	int command;
 	do {
@@ -300,7 +298,6 @@ void audioMutedControl(int type) {
 			goToXY(strlen(audioType) + 10 + strlen("|  "), type * 2);
 
 			state(audioMuted);
-			audio(type);
 
 			if (type == 0) {
 				audioSetMusicMuted(audioMuted);

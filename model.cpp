@@ -1,9 +1,12 @@
 #include <stdio.h>
 #include <windows.h>
 #include <string.h>
+#include <stdlib.h>
+#include <time.h>
 #include "model.h"
 #include "view.h"
 #include "audio.h"
+#include "control.h"
 
 int resetData(int& turn, int& count, int& winX, int& winY, int choice, char* gameName) {
 	for(int i = 0; i < BOARDSIZE; ++i) {
@@ -101,3 +104,34 @@ int checkLegalEnter(int turn, int currX, int currY) {
     }
     return 0;
 }
+
+void botMove(int& row, int& col) {
+	int emptyCount = 0;
+
+	for (int r = 0; r < BOARDSIZE; r++)
+		for (int c = 0; c < BOARDSIZE; c++)
+			if (chessBoard[r][c].mark == 0)
+				emptyCount++;
+
+	// Chọn số thứ tự ngẫu nhiên trong các ô trống (từ 0 đến emptyCount - 1)
+	int pick = rand() % emptyCount;
+
+	// Duyệt lại, tới ô trống thứ "pick" thì dừng
+	for (int r = 0; r < BOARDSIZE; r++)
+	{
+		for (int c = 0; c < BOARDSIZE; c++)
+		{
+			if (chessBoard[r][c].mark == 0)
+			{
+				if (pick == 0)
+				{
+					goToXY(chessBoard[r][c].X, chessBoard[r][c].Y);
+					return;
+				}
+				pick--;
+			}
+		}
+	}
+}
+
+

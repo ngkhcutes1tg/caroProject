@@ -6,3 +6,4 @@ int insideBoard(int, int);
 int checkWin(int, int);
 int checkDraw();
 int checkLegalEnter(int, int, int);
+void botMove(int&, int&);

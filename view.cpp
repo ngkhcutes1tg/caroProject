@@ -167,31 +167,38 @@ void menu(int width, int height, int choice) {
 	width = width / 2 - 6;
 	height = height / 2;
 	setColor();
-	goToXY(width, height - 3);
-	printf("Choi moi");
-	goToXY(width, height - 1);
+	goToXY(width, height - 4);
+	printf("Choi voi nguoi");
+	goToXY(width, height - 2);
+	printf("Choi voi may");
+	goToXY(width, height);
 	printf("Choi tiep");
-	goToXY(width, height + 1);
+	goToXY(width, height + 2);
 	printf("Cai dat");
-	goToXY(width, height + 3);
+	goToXY(width, height + 4);
 	printf("Thoat");
 	setColor(0, 7);
 	switch(choice) {
-		case 1: 
-			goToXY(width, height - 3);
-			printf("Choi moi");
+		case 0: 
+			goToXY(width, height - 4);
+			printf("Choi voi nguoi");
+			break;
+		case 1:
+			goToXY(width, height - 2);
+			printf("Choi voi may");			
 			break;
 		case 2:
-			goToXY(width, height - 1);
-			printf("Choi tiep");			
+			goToXY(width, height);
+			printf("Choi tiep");
 			break;
 		case 3:
-			goToXY(width, height + 1);
+			goToXY(width, height + 2);
 			printf("Cai dat");
 			break;
 		default:
-			goToXY(width, height + 3);
+			goToXY(width, height + 4);
 			printf("Thoat");
+			break;
 	}
 	setColor();
 }
@@ -268,19 +275,4 @@ void stat(int turn, int count, int winX, int winY) {
         printf("So lan thang: %d", winY);
 	}
 	setColor();
-}
-
-void modeMenu(int choice) {
-    goToXY(0, 0);
-    printf("Choi voi may");
-    goToXY(0, 2);
-    printf("Choi voi nguoi");
-
-    goToXY(0, choice * 2);
-    setColor(0, 7);
-    if (choice == 0) {
-        printf("Choi voi may");
-    }
-    else printf("Choi voi nguoi");
-    setColor();
 }
