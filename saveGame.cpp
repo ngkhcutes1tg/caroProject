@@ -39,7 +39,7 @@ static void setList(char *name) {
 	fclose(f);
 }
 
-static void setPath(char *name, int turn, int count, int winX, int winY) {
+static void setPath(char *name, int turn, int count, int winX, int winY, int mode) {
 	char fullPath[62];
 	name[strcspn(name, "\r\n")] = '\0';
 	snprintf(fullPath, sizeof(fullPath), "%s%s", GAME_PATH, name);	
@@ -60,18 +60,19 @@ static void setPath(char *name, int turn, int count, int winX, int winY) {
 	fprintf(f, "%d\n", count);
 	fprintf(f, "%d\n", winX);
 	fprintf(f, "%d", winY);
+	fprintf(f, "%d", mode);
 	fclose(f);
 }
 
-void saveGame(int turn, int count, int winX, int winY, int isExist, char* gameName) {
+void saveGame(int turn, int count, int winX, int winY, int mode, int isExist, char* gameName) {
 	if (!isExist) {
 		char *name = setName();
 		setList(name);
-		setPath(name, turn, count, winX, winY);
+		setPath(name, turn, count, winX, winY, mode);
 		free(name);
 		name = NULL;
 	}
 	else {
-		setPath(gameName, turn, count, winX, winY);
+		setPath(gameName, turn, count, winX, winY, mode);
 	}
 }

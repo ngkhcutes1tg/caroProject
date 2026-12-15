@@ -8,7 +8,7 @@
 #include "audio.h"
 #include "control.h"
 
-int resetData(int& turn, int& count, int& winX, int& winY, int choice, char* gameName) {
+int resetData(int& turn, int& count, int& winX, int& winY, int&mode, int choice, char* gameName) {
 	for(int i = 0; i < BOARDSIZE; ++i) {
 		for(int j = 0; j < BOARDSIZE; ++j) {
 			chessBoard[i][j].X = 4 * j + LEFT + 2;
@@ -36,6 +36,7 @@ int resetData(int& turn, int& count, int& winX, int& winY, int choice, char* gam
 		fscanf_s(f, "%d", &count);
 		fscanf_s(f, "%d", &winX);
 		fscanf_s(f, "%d", &winY);
+		fscanf_s(f, "%d", &mode);
 		fclose(f);
 	}
 	return 1;
@@ -50,8 +51,8 @@ void checkLegalMove(int &currX, int &currY) {
 	}
 	else {
 		audioPlaySfx(sfxMove);
+		goToXY(chessBoard[currX][currY].X, chessBoard[currX][currY].Y);
 	}
-	goToXY(chessBoard[currX][currY].X, chessBoard[currX][currY].Y);
 }
 
 int checkDraw() {
@@ -126,6 +127,8 @@ void botMove(int& row, int& col) {
 				if (pick == 0)
 				{
 					goToXY(chessBoard[r][c].X, chessBoard[r][c].Y);
+					row = r;
+					col = c;
 					return;
 				}
 				pick--;
@@ -133,5 +136,3 @@ void botMove(int& row, int& col) {
 		}
 	}
 }
-
-

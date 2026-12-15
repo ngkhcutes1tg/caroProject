@@ -1,3 +1,3 @@
 ﻿C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(550,5): warning MSB8028: The intermediate directory (x64\Debug\) contains files shared from another project (caroProject.vcxproj).  This can lead to incorrect clean and rebuild behavior.
-  view.cpp
+  control.cpp
   caroGame.vcxproj -> C:\Users\huy\source\repos\caroGame\x64\Debug\caroGame.exe

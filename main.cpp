@@ -29,7 +29,7 @@ int main() {
             PvP();
             break;
         case 1:
-            PvP();
+            PvE();
             break;
         case 2: {
             system("cls");

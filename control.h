@@ -7,7 +7,7 @@ void moveRight(int&);
 int finishGame();
 int pauseGame();
 int controlMenu(int, int);
-int processGame(int, int, int, int, int, int, int, char* = 0);
+int processGame(int, int, int, int, int&, int&, int, int = 0, char* = 0);
 void PvE();
 void PvP();
 void conGame(char*);

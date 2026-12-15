@@ -25,57 +25,28 @@ void moveRight(int &currY) {
     currY++;
 }
 
-//int modeControl() {
-//    modeMenu(0);
-//    int choice = 0;
-//    int command = _getch();
-//    while (command != 13) {
-//        if (command == 'w' || command == 'W')
-//            choice--;
-//        else if (command == 's' || command == 'S')
-//            choice++;
-//        else if (command == 0 || command == 224) {
-//            int command2 = _getch();
-//            switch (command2) {
-//            case 72: 
-//                choice--;
-//            case 80:
-//                choice++;
-//            }
-//        }
-//        if (choice < 0) choice = 0;
-//        else if (choice > 1) choice = 1;
-//        else {
-//            modeMenu(choice);
-//        }
-//    }
-//    return choice;
-//}
-
-//void PvE() {
-//    int currX = 0, currY = 0, turn, count, winX, winY, mode = 1;
-//    do {
-//		system("cls");
-//		resetData(turn, count, winX, winY, mode);
-//		drawBoard(0, 0, 1, 0, 0, 0);
-//    } while (processGame(currX, currY, turn, count, 1, winX, winY, 0) == 1);
-//}
+void PvE() {
+    int currX = 0, currY = 0, turn, count, winX, winY, mode = 1;
+    do {
+		resetData(turn, count, winX, winY, mode);
+		drawBoard(0, 0, 1, 0, 0, 0);
+    } while (processGame(currX, currY, turn, count, winX, winY, mode) == 1);
+}
  
 void PvP() {
     int currX = 0, currY = 0, turn, count, winX, winY, mode = 0;
     do {
-		system("cls");
-		resetData(turn, count, winX, winY);
+		resetData(turn, count, winX, winY, mode);
 		drawBoard(0, 0, 1, 0, 0, 0);
-    } while (processGame(currX, currY, turn, count, 0, winX, winY, 0) == 1);
+    } while (processGame(currX, currY, turn, count, winX, winY, mode) == 1);
 }
 
 void conGame(char* gameName) {
-    int currX = 0, currY = 0, turn, count, winX, winY, choice;
+    int currX = 0, currY = 0, turn, count, winX, winY, choice, mode;
     do {
-		resetData(turn, count, winX, winY, 0, gameName);
+		resetData(turn, count, winX, winY, mode, 0, gameName);
 		drawBoard(0, 0, turn, count, winX, winY);
-        choice = processGame(currX, currY, turn, count, winX, winY, 1, gameName) == 1;
+        choice = processGame(currX, currY, turn, count, winX, winY, 0, 1, gameName) == 1;
     } while (choice == 1);
 }
 
@@ -178,13 +149,19 @@ int pauseGame() {
     return temp;
 }
 
-int processGame(int currX, int currY, int turn, int count, int wX, int wY, int isExist, char* gameName) {
+int processGame(int currX, int currY, int turn, int count, int& wX, int& wY, int mode, int isExist, char* gameName) {
     showCursor();
-    static int winX = wX, winY = wY;
+    int winX = wX, winY = wY, hCurrX = currX, hCurrY = currY, command;
 
     while(1) {
-        int command = _getch();
-		if (command != 27 && command != 13) {
+        if (mode == 1 && turn == -1) {
+            hCurrX = currX;
+            hCurrY = currY;
+            botMove(currX, currY);
+            command = 13;
+        }
+		else {
+            command = _getch();
 			if (command == 'w' || command == 'W' || command == 'k' || command == 'K') moveUp(currX);
 			else if (command == 's' || command == 'S' || command == 'j' || command == 'J')
 				moveDown(currX);
@@ -219,7 +196,7 @@ int processGame(int currX, int currY, int turn, int count, int wX, int wY, int i
 				case 2: {
 					showCursor();
 					drawBoard(currX, currY, turn, count, winX, winY);
-					saveGame(turn, count, winX, winY, isExist, gameName);
+					saveGame(turn, count, winX, winY, mode, isExist, gameName);
 					hideCursor();
 					return 2;
 				}
@@ -245,8 +222,8 @@ int processGame(int currX, int currY, int turn, int count, int wX, int wY, int i
             }
             else if(checkWin(currX, currY)) {
                 winPlayer(turn);
-                if (turn == 1) winX++;
-                else winY++;
+                if (turn == 1) wX++;
+                else wY++;
                 audioPlaySfx(sfxWin);
                 hideCursor();
                 if(finishGame()) {
@@ -261,6 +238,10 @@ int processGame(int currX, int currY, int turn, int count, int wX, int wY, int i
                 turn = -turn;
                 count++;
                 stat(turn, count, winX, winY);
+                if(mode == 1 && turn == 1) {
+                    currX = hCurrX;
+                    currY = hCurrY;
+                } 
                 goToXY(chessBoard[currX][currY].X, chessBoard[currX][currY].Y);
             }
         }
